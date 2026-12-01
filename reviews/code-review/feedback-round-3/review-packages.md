@@ -1,0 +1,41 @@
+## Package audit: Asset 360 (round 3)
+
+Source: `npm outdated --json` and `npm audit --json` at the app root. No package changes since round 2.
+
+### Dependencies
+
+| Package | Used version | Latest | Deprecated | CVEs | Health |
+| ------- | ------------ | ------ | ---------- | ---- | ------ |
+| @cognite/app-sdk | 0.9.0 | 0.11.51080 | no | 0 | Warn (0.x, 2 minors behind) |
+| @cognite/aura | 0.3.5 (was ^1.46104.0 before `npm audit fix`) | 1.51086.0 | no | low (via `mermaid` / `katex`) | Warn (1 major behind; unintended downgrade) |
+| react, react-dom | 18.3.1 | 19.3.1 | not checked | 0 | Warn (1 major behind) |
+| react-pdf | 9.2.1 | 11.1.0 | no | 0 | **Fail** (2 majors behind); 11 needs React 19, plan is `^10.5.0` (T022) |
+| @cognite/sdk, @tanstack/react-query, @tabler/icons-react, clsx, tailwind-merge | current | | | 0 | Pass |
+
+### devDependencies (informational)
+
+| Package | Used | Latest | Notes |
+| ------- | ---- | ------ | ----- |
+| happy-dom | 21.0.4 | 21.x | Current |
+| vitest, @vitest/ui, @vitest/coverage-v8 | 4.1.12 | 5.1.2 | 1 major behind |
+| eslint, @eslint/js | 9.39.4 | 10.x | 1 major behind |
+| vite | 7.3.8 | 8.4.0 | 1 major behind |
+| typescript | 5.9.3 | 7.0.2 | 2 majors behind |
+| @types/react, @types/react-dom | 18.x | 19.x | 1 major behind |
+| @vitejs/plugin-react | 5.2.0 | 6.3.0 | 1 major behind |
+| @testing-library/jest-dom | 6.9.1 | 8.0.0 | 2 majors behind |
+
+### Security audit
+
+| Severity | Count |
+| -------- | ----- |
+| Critical | 0 |
+| High | 0 |
+| Moderate | 0 |
+| Low | 4 |
+
+#### Vulnerabilities
+
+| Package | Severity | Title | Patched in | Advisory |
+| ------- | -------- | ----- | ---------- | -------- |
+| @cognite/aura, @streamdown/mermaid, mermaid, katex | Low | KaTeX prototype pollution bypassing trust restrictions | via a newer `katex` inside Aura | GHSA-238p-pmpm-9mq7 |

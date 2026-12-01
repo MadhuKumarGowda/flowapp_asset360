@@ -19,6 +19,10 @@ export default defineConfig({
       '@': path.resolve(__dirname, './src'),
     },
   },
+  // Pre-bundling pdfjs-dist breaks its web worker (used by the file viewer).
+  optimizeDeps: {
+    exclude: ['pdfjs-dist'],
+  },
   server: {
     port: 3001,
   },

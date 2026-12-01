@@ -34,7 +34,18 @@ const noUnusedVarsOptions = {
 
 export default tseslint.config(
   {
-    ignores: ['dist', 'build', '.next', 'coverage', '*.min.js', '.agents', '.cursor', '.claude'],
+    ignores: [
+      'dist',
+      'build',
+      '.next',
+      'coverage',
+      '*.min.js',
+      '.agents',
+      '.cursor',
+      '.claude',
+      // Vendored from the integrate-file-viewer skill; update by re-running the skill, not by hand.
+      'src/cognite-file-viewer',
+    ],
   },
   {
     files: ['**/*.{js,mjs,cjs,ts,tsx}'],
