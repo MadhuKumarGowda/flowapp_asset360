@@ -2,7 +2,9 @@ import { Badge } from '@cognite/aura/components/badge';
 import { Button } from '@cognite/aura/components/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@cognite/aura/components/card';
 import { Tabs, TabsList, TabsPanel, TabsTrigger } from '@cognite/aura/components/tabs';
+import { IconArrowUp } from '@tabler/icons-react';
 
+import type { InstanceRef } from '../services/AssetDataService';
 import { TABS, type Asset360Tab } from '../state/appState';
 import { useAsset360ViewModel } from '../viewmodels/useAsset360ViewModel';
 
@@ -21,6 +23,16 @@ const TAB_LABELS: Record<Asset360Tab, string> = {
 
 function isTab(value: unknown): value is Asset360Tab {
   return TABS.some((tab) => tab === value);
+}
+
+/** Opens the parent asset, so the engineer can move back up the hierarchy. */
+function ParentButton({ parent, onSelect }: { parent: InstanceRef; onSelect: (ref: InstanceRef) => void }) {
+  return (
+    <Button variant="outline" size="sm" onClick={() => onSelect(parent)}>
+      <IconArrowUp aria-hidden />
+      Parent: {parent.externalId}
+    </Button>
+  );
 }
 
 export function AssetPanel() {
@@ -46,10 +58,10 @@ export function AssetPanel() {
                 <div className="flex flex-col gap-2">
                   <CardTitle as="h2">{asset.name}</CardTitle>
                   {asset.description ? <p className="text-muted-foreground">{asset.description}</p> : null}
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     {asset.assetClass ? <Badge variant="mountain">Class: {asset.assetClass.externalId}</Badge> : null}
                     {asset.type ? <Badge variant="nordic">Type: {asset.type.externalId}</Badge> : null}
-                    {asset.parent ? <Badge variant="mountain">Parent: {asset.parent.externalId}</Badge> : null}
+                    {asset.parent ? <ParentButton parent={asset.parent} onSelect={vm.selectAsset} /> : null}
                   </div>
                 </div>
               ) : null

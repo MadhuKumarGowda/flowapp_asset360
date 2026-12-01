@@ -16,6 +16,7 @@ Source: [App-Brief.md](App-Brief.md). Tier 1: Monitoring & reporting (read-only)
 
 - Given the app is open, when the engineer searches for an asset by name or description, then matching assets are listed and one can be selected.
 - Given an asset is selected, when its 360 view loads, then the asset details, its hierarchy (parent and children), time series, activities and files are shown together.
+- Given the selected asset has a parent, when the engineer selects the "Parent" button in the asset details, then the parent asset opens, so they can move back up the hierarchy without returning to search.
 - Given an asset has linked time series, when the view loads, then the trend of those time series is shown, for the chosen range ending at each series' latest available datapoint, with the "data up to" date, so an alarm trend is visible without leaving the app.
 - Given an asset has linked activities, when the view loads, then activities are listed newest first with start/end time and status.
 - Given an asset has linked files, when the Files tab is open, then the files are listed with their type.

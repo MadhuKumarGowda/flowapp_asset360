@@ -205,6 +205,22 @@ describe('App', () => {
     expect(api.syncInternalState).toHaveBeenCalledWith(expect.stringContaining('"externalId":"bearing-1"'));
   });
 
+  it('moves up to the parent asset when the parent is selected', async () => {
+    // Arrange
+    const api = makeApi();
+    const BEARING = { space: 'sp', externalId: 'bearing-1' };
+    vi.mocked(service.getAsset).mockResolvedValue({ ...BEARING, name: 'Bearing 1', parent: PUMP });
+    const initialState = JSON.stringify({ query: '', asset: BEARING, tab: 'hierarchy', rangeDays: 7 });
+    renderApp({ connectToHostApp: () => Promise.resolve({ api, initialState }) });
+
+    // Act
+    await userEvent.click(await screen.findByRole('button', { name: 'Parent: pump-1' }));
+
+    // Assert
+    await waitFor(() => expect(service.getAsset).toHaveBeenCalledWith(PUMP));
+    expect(api.syncInternalState).toHaveBeenCalledWith(expect.stringContaining('"externalId":"pump-1"'));
+  });
+
   it('switches tab when a tab is selected and syncs it', async () => {
     const api = makeApi();
     vi.mocked(service.getAsset).mockResolvedValue({ ...PUMP, name: 'Pump 1' });
